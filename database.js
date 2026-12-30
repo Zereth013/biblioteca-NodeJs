@@ -1,0 +1,40 @@
+import mysql from "mysql2";
+ import dotenv from 'dotenv';
+ dotenv.config();
+//Conexion con la base sql
+const pool = mysql
+  .createPool({
+    host: process.env.MYSQL_HOST,
+    user: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
+    allowPublicKeyRetrieval: true,
+  })
+  .promise();
+
+export async function getAutores() {
+  const [autores] = await pool.query("SELECT * FROM autores;");
+  return autores;
+}
+
+export async function crearAutor(nombre) {
+    const res =  await pool.query(`
+        
+            INSERT INTO autores (nombre)
+            VALUES (?) 
+            `, [nombre])
+    return res;
+}
+
+export async function getAutor(id) {
+    const [filas] = await pool.query('SELECT * FROM autores WHERE id = ? ', [id]);
+    return filas[0];
+}
+
+export async function actualizarAutor(id, nombre) {
+    await pool.query('UPDATE autores SET nombre = ? WHERE id = ?', [nombre, id]);
+}
+
+export async function borrarAutor(id){
+  await pool.query('DELETE FROM autores WHERE id = ? ', [id]);
+}

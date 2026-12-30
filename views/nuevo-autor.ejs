@@ -1,0 +1,9 @@
+<h1>Nuevo autor</h1>
+<% if (error) { %>
+    <p><%= error %></p>
+<% } %>
+<form action="/autores" method="post">
+    <label for="nombre">Nombre</label>
+    <input type="text" name="nombre" id="nombre" value="<%= nombre %>">
+    <button>Guardar</button>
+</form>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Autores</title>
+    </head>
+    <body>
+        <h1>Autores</h1>
+        <% if (error) { %> 
+            <p><%= error %></p>
+        <% } %>
+        <ul>
+            <% autores.forEach(autor => { %>      <li>
+            <%= autor.nombre %>
+            <a href="/autores/<%= autor.id %>/editar">Editar</a>
+            <form action="/autores/<%= autor.id %>/borrar" method="post">
+                <button>Borrar</button>
+            </form>
+        </li>
+            <% }) %>
+        </ul>
+        <a href="/autores/nuevo">Nuevo autor</a>
+    </body>
+</html>
