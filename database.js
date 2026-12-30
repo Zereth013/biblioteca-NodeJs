@@ -38,3 +38,33 @@ export async function actualizarAutor(id, nombre) {
 export async function borrarAutor(id){
   await pool.query('DELETE FROM autores WHERE id = ? ', [id]);
 }
+
+
+// =========== SECCION LIBROS ========================
+
+export async function getLibros() {
+  const [libros] = await pool.query("SELECT * FROM vista_libros;");
+  return libros;
+}
+
+export async function crearLibro(nombre, autorId) {
+    const res =  await pool.query(`
+        
+            INSERT INTO libros (nombre, autor_id)
+            VALUES (?, ? ) 
+            `, [nombre, autorId])
+    return res;
+}
+
+export async function getLibro(id) {
+    const [filas] = await pool.query('SELECT * FROM libros WHERE id = ? ', [id]);
+    return filas[0];
+}
+
+export async function actualizarLibro(id, nombre) {
+    await pool.query('UPDATE libros SET nombre = ? WHERE id = ?', [nombre, id]);
+}
+
+export async function borrarLibro(id){
+  await pool.query('DELETE FROM libros WHERE id = ? ', [id]);
+}

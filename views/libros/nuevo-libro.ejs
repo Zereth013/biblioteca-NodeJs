@@ -1,0 +1,14 @@
+<h1>Nuevo libro</h1>
+<% if (error) { %>
+    <p><%= error %></p>
+<% } %>
+<form action="/libros" method="post">
+    <label for="nombre">Nombre</label>
+    <input type="text" name="nombre" id="nombre" value="<%= nombre %>">
+    <label for="autor_id">Autor</label>
+    <select name="autor_id" id="autor_id">
+        <% autores.forEach(autor => { %>
+        <option value="<%= autor.id %>"><%= autor.nombre %></option>        <% }) %>
+    </select>
+    <button>Guardar</button>
+</form>
