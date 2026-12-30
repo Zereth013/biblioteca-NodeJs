@@ -61,8 +61,8 @@ export async function getLibro(id) {
     return filas[0];
 }
 
-export async function actualizarLibro(id, nombre) {
-    await pool.query('UPDATE libros SET nombre = ? WHERE id = ?', [nombre, id]);
+export async function actualizarLibro(id, nombre, autorId) {
+    await pool.query('UPDATE libros SET nombre = ?, autor_id = ? WHERE id = ?', [nombre, autorId, id]);
 }
 
 export async function borrarLibro(id){

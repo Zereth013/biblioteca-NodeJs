@@ -89,28 +89,36 @@ app.post('/libros', async (req, res) => {
     await crearLibro(nombre, autorId);
     res.redirect('/libros');
 });
+
 app.get('/libros/:id/editar', async (req, res) => {
     const libro = await getLibro(req.params.id);
+    const autores = await getAutores();
 
     if (!libro) {
         return res.status(404).send('Libro no encontrado');
     }
 
-    res.render('libros/editar-libro', { error: null, libro });
+    res.render('libros/editar-libro', {error: null, libro, autores});
 });
 
 app.post('/libros/:id', async (req, res) => {
-    const nombre = (req.body.nombre ?? '').trim();
     const id = req.params.id;
+    const nombre = (req.body.nombre ?? '').trim();
+    const autorId = req.body.autor_id;
+    const autores = await getAutores();
+    const libro = { id, nombre, autor_id: autorId };
 
     if (nombre === '') {
-        return res.status(400).render('libros/editar-libro', { error: 'El nombre es obligatorio', libro: { id, nombre } });
-    }
-    if (nombre.length > 200) {
-        return res.status(400).render('libros/editar-libro', { error: 'El nombre no puede superar los 200 caracteres', libro: { id, nombre } });
+        return res.status(400).render('libros/editar-libro', { error: 'El nombre es obligatorio', libro, autores });
     }
 
-    await actualizarLibro(id, nombre);
+    if (nombre.length > 200) {
+        return res.status(400).render('libros/editar-libro', { error: 'El nombre no puede superar los 200 caracteres', libro, autores });
+    }
+    if (!autorId || !(await getAutor(autorId))) {
+        return res.status(400).render('libros/editar-libro', { error: 'Elige un autor valido', libro, autores });
+    }
+    await actualizarLibro(id, nombre, autorId);
     res.redirect('/libros');
 });
 
