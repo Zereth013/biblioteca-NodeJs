@@ -9,6 +9,7 @@ const pool = mysql
     password: process.env.MYSQL_PASSWORD,
     database: process.env.MYSQL_DATABASE,
     allowPublicKeyRetrieval: true,
+    dateStrings: true,
   })
   .promise();
 
@@ -61,8 +62,11 @@ export async function getLibro(id) {
     return filas[0];
 }
 
-export async function actualizarLibro(id, nombre, autorId) {
-    await pool.query('UPDATE libros SET nombre = ?, autor_id = ? WHERE id = ?', [nombre, autorId, id]);
+export async function actualizarLibro(id, nombre, autorId, prestado, fechaEntrega) {
+    await pool.query(
+      'UPDATE libros SET nombre = ?, autor_id = ?, prestado = ?, fechaEntrega = ?  WHERE id = ?',
+      [nombre, autorId, prestado, fechaEntrega, id]
+    );
 }
 
 export async function borrarLibro(id){

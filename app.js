@@ -106,7 +106,15 @@ app.post('/libros/:id', async (req, res) => {
     const nombre = (req.body.nombre ?? '').trim();
     const autorId = req.body.autor_id;
     const autores = await getAutores();
-    const libro = { id, nombre, autor_id: autorId };
+    const prestado = req.body.prestado === 'on';
+    const fechaEntrega = prestado ? req.body.fechaEntrega : null;
+    const libro = { id, nombre, autor_id: autorId, prestado, fechaEntrega };
+
+    if (prestado && Number.isNaN(Date.parse(fechaEntrega))) {
+        return res.status(400).render('libros/editar-libro', { error: 'Indica una fecha de entrega valida',
+            libro, autores
+        });
+    }
 
     if (nombre === '') {
         return res.status(400).render('libros/editar-libro', { error: 'El nombre es obligatorio', libro, autores });
@@ -118,7 +126,7 @@ app.post('/libros/:id', async (req, res) => {
     if (!autorId || !(await getAutor(autorId))) {
         return res.status(400).render('libros/editar-libro', { error: 'Elige un autor valido', libro, autores });
     }
-    await actualizarLibro(id, nombre, autorId);
+    await actualizarLibro(id, nombre, autorId, prestado, fechaEntrega);
     res.redirect('/libros');
 });
 

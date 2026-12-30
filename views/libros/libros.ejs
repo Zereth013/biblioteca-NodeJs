@@ -13,6 +13,7 @@
             <% libros.forEach(libro => { %>      <li>
             <%= libro.nombre %>
             <%= libro.autor %>
+            <%= libro.prestado ? 'Prestado hasta ' + libro.fechaEntrega : 'Disponible'%>
             <a href="/libros/<%= libro.id %>/editar">Editar</a>
             <form action="/libros/<%= libro.id %>/borrar" method="post">
                 <button>Borrar</button>

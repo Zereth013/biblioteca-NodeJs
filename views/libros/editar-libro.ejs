@@ -11,5 +11,9 @@
             <option value="<%= autor.id %>" <%= autor.id === Number(libro.autor_id) ? 'selected' : '' %>><%= autor.nombre %></option>
         <% }) %>
     </select>
+    <label for="prestado">Prestado</label>
+    <input type="checkbox" name="prestado" id="prestado" <%= libro.prestado ? 'checked' : '' %>>
+    <label for="fechaEntrega">Fecha de entrega</label>
+    <input type="date" name="fechaEntrega" id="fechaEntrega" value="<%= libro.fechaEntrega ?? '' %>">
     <button>Guardar</button>
 </form>
