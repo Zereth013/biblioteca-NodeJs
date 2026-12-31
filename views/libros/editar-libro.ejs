@@ -17,7 +17,7 @@
     <input type="date" name="fechaEntrega" id="fechaEntrega" value="<%= libro.fechaEntrega ?? '' %>">
     <fieldset>
         <legend>Categorias</legend>
-            <%= categorias.forEach(categoria => { %>
+            <% categorias.forEach(categoria => { %>
                 <label>
                     <input type="checkbox" name="categorias" value="<%= categoria.id %>" <%= marcadas.includes(
                         categoria.id) ? checked : '' %>>
