@@ -7,8 +7,7 @@ export async function listar(req, res) {
 export async function formularioNuevo(req, res) {
     const autores = await getAutores();
     const categorias = await getCategorias();
-    res.render('libros/nuevo-libro', { error: null, nombre: '', autores, categorias, marcadas: [] });
-}
+res.render('libros/nuevo-libro', { error: null, nombre: '', autorId: null, autores, categorias, marcadas: [] });}
 
 export async function crear(req, res) {
     const nombre = (req.body.nombre ?? '').trim();
@@ -20,13 +19,13 @@ export async function crear(req, res) {
 
 
     if (nombre === '') {
-        return res.status(400).render('libros/nuevo-libro', { error: 'El nombre es obligatorio', nombre, autores, categorias, marcadas });
+        return res.status(400).render('libros/nuevo-libro', { error: 'El nombre es obligatorio', nombre, autorId, autores, categorias, marcadas });
     }
     if (nombre.length > 200) {
-        return res.status(400).render('libros/nuevo-libro', { error: 'El nombre no puede superar los 200 caracteres', nombre, autores, categorias, marcadas });
+        return res.status(400).render('libros/nuevo-libro', { error: 'El nombre no puede sobrepasar los 200 caracteres', nombre, autorId, autores, categorias, marcadas });
     }
     if (!autorId || !(await getAutor(autorId))) {
-        return res.status(400).render('libros/nuevo-libro', { error: 'Elige un autor válido', nombre, autores, categorias, marcadas });
+        return res.status(400).render('libros/nuevo-libro', { error: 'El autor es obligatorio', nombre, autorId, autores, categorias, marcadas });
     }
 
     const id = await crearLibro(nombre, autorId);

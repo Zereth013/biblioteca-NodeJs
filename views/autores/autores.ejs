@@ -1,24 +1,32 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>Autores</title>
-    </head>
-    <body>
-        <h1>Autores</h1>
-        <% if (error) { %> 
-            <p><%= error %></p>
-        <% } %>
-        <ul>
-            <% autores.forEach(autor => { %>      <li>
-            <%= autor.nombre %>
-            <a href="/autores/<%= autor.id %>/editar">Editar</a>
-            <form action="/autores/<%= autor.id %>/borrar" method="post">
-                <button>Borrar</button>
-            </form>
-        </li>
+<%- include('../partials/cabecera', { titulo: 'Autores' }) %>
+<div class="d-flex justify-content-between align-items-center mb-3">        
+    <h1>Autores</h1>
+    <a class="btn btn-primary" href="/autores/nuevo">Nuevo autor</a>
+</div>
+
+<% if (error) { %> 
+    <p class="alert alert-danger"><%= error %></p>
+<% } %>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+            <% autores.forEach(autor => { %>      
+            <tr>
+            <td><%= autor.nombre %></td>
+            
+          <td class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-secondary" href="/autores/<%= autor.id %>/editar">Editar</a>
+                    <form action="/autores/<%= autor.id %>/borrar" method="post">
+                        <button class="btn btn-sm btn-outline-danger">Borrar</button>
+                    </form>
+                </td>
+        </tr>
             <% }) %>
-        </ul>
-        <a href="/autores/nuevo">Nuevo autor</a>
-    </body>
-</html>
+    </tbody>
+</table>
+<%- include('../partials/pie') %>

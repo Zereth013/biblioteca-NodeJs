@@ -1,9 +1,14 @@
+<%- include('../partials/cabecera', { titulo: 'Editar autor' }) %>
 <h1>Editar autor</h1>
 <% if (error) { %>
-    <p><%= error %></p>
+<p class="alert alert-danger"><%= error %></p>
 <% } %>
 <form action="/autores/<%= autor.id %>" method="post">
-    <label for="nombre">Nombre</label>
-    <input type="text" name="nombre" id="nombre" value="<%= autor.nombre %>">
-    <button>Guardar</button>
+ <div class="mb-3">
+    <label class="form-label" for="nombre">Nombre</label>
+    <input class="form-control" type="text" name="nombre" id="nombre" value="<%= autor.nombre %>">
+</div>
+<button class="btn btn-primary">Guardar</button>
+<a class="btn btn-secondary" href="/autores">Cancelar</a>
 </form>
+<%- include('../partials/pie') %>

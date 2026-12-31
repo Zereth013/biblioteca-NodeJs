@@ -1,27 +1,40 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>Libros</title>
-    </head>
-    <body>
-        <h1>Libros</h1>
-        <% if (error) { %> 
-            <p><%= error %></p>
-        <% } %>
-        <ul>
-            <% libros.forEach(libro => { %>      <li>
-            <%= libro.nombre %>
-            <%= libro.autor %>
-            <%= libro.prestado ? 'Prestado hasta ' + libro.fechaEntrega : 'Disponible'%>
-            <%= libro.categorias ?? 'Sin categoría' %> 
-            <a href="/libros/<%= libro.id %>/editar">Editar</a>
-            <form action="/libros/<%= libro.id %>/borrar" method="post">
-                <button>Borrar</button>
-            </form>
-        </li>
-            <% }) %>
-        </ul>
-        <a href="/libros/nuevo">Nuevo libro</a>
-    </body>
-</html>
+<%- include('../partials/cabecera', { titulo: 'Libros' }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Libros</h1>
+    <a class="btn btn-primary" href="/libros/nuevo">Nuevo libro</a>
+</div>
+
+<% if (error) { %>
+    <p class="alert alert-danger"><%= error %></p>
+<% } %>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categorías</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% libros.forEach(libro => { %>
+            <tr>
+                <td><%= libro.nombre %></td>
+                <td><%= libro.autor %></td>
+                <td><%= libro.categorias ?? 'Sin categoría' %></td>
+                <td><%= libro.prestado ? 'Prestado hasta ' + libro.fechaEntrega : 'Disponible' %></td>
+                <td class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-secondary" href="/libros/<%= libro.id %>/editar">Editar</a>
+                    <form action="/libros/<%= libro.id %>/borrar" method="post">
+                        <button class="btn btn-sm btn-outline-danger">Borrar</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('../partials/pie') %>

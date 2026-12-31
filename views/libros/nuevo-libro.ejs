@@ -1,23 +1,30 @@
+<%- include('../partials/cabecera', { titulo: 'Nuevo libro' }) %>
 <h1>Nuevo libro</h1>
 <% if (error) { %>
-    <p><%= error %></p>
-<% } %>
+    <p class="alert alert-danger"><%= error %></p><% } %>
 <form action="/libros" method="post">
-    <label for="nombre">Nombre</label>
-    <input type="text" name="nombre" id="nombre" value="<%= nombre %>">
-    <label for="autor_id">Autor</label>
-    <select name="autor_id" id="autor_id">
+<div class="mb-3">
+    <label class="form-label" for="nombre">Nombre</label>
+    <input class="form-control" type="text" name="nombre" id="nombre" value="<%= nombre %>">
+</div>
+<div class="mb-3">
+    <label class="form-label" for="autor_id">Autor</label>
+    <select class="form-select" name="autor_id" id="autor_id">
         <% autores.forEach(autor => { %>
-        <option value="<%= autor.id %>"><%= autor.nombre %></option>        <% }) %>
+            <option value="<%= autor.id %>" <%= autor.id === Number(autorId) ? 'selected' : '' %>><%= autor.nombre %></option>
+        <% }) %>
     </select>
-    <fieldset>
-    <legend>Categorías</legend>
+</div>
+    <fieldset class="mb-3">
+    <legend class="fs-6">Categorías</legend>
     <% categorias.forEach(categoria => { %>
-        <label>
-            <input type="checkbox" name="categorias" value="<%= categoria.id %>" <%= marcadas.includes(categoria.id) ? 'checked' : '' %>>
+        <label class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="categorias" value="<%= categoria.id %>" <%= marcadas.includes(categoria.id) ? 'checked' : '' %>>
             <%= categoria.nombre %>
         </label>
     <% }) %>
     </fieldset>
-    <button>Guardar</button>
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" href="/libros">Cancelar</a>
 </form>
+<%- include('../partials/pie') %>
