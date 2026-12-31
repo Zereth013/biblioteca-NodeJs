@@ -20,7 +20,7 @@
             <% categorias.forEach(categoria => { %>
                 <label>
                     <input type="checkbox" name="categorias" value="<%= categoria.id %>" <%= marcadas.includes(
-                        categoria.id) ? checked : '' %>>
+                        categoria.id) ? 'checked' : '' %>>
                     <%= categoria.nombre %>
                 </label>
             <% }) %>
