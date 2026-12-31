@@ -91,3 +91,11 @@ INSERT IGNORE INTO libros_categorias (libro_id, categoria_id) VALUES
   (2, 1),
   (3, 1), (3, 2),
   (4, 3), (4, 4);
+-- USUARIOS --
+CREATE TABLE IF NOT EXISTS usuarios (
+  id       INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre   VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(100) NOT NULL
+);
+INSERT IGNORE INTO usuarios (id, nombre, password) VALUES
+  (1, 'admin', '$2b$10$ntcF3ZAaDhvh4i9zgVq3aOS./FxqG6lKDLNZR0x6vXkZPQKrYOakW');

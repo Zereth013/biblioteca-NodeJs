@@ -12,7 +12,7 @@ const pool = mysql
     dateStrings: true,
   })
   .promise();
-
+// ======== AUTORES ======= 
 export async function getAutores() {
   const [autores] = await pool.query("SELECT * FROM autores;");
   return autores;
@@ -43,9 +43,13 @@ export async function borrarAutor(id){
 
 // =========== SECCION LIBROS ========================
 
-export async function getLibros() {
-  const [libros] = await pool.query("SELECT * FROM vista_libros;");
-  return libros;
+export async function getLibros(texto = '') {
+    const patron = `%${texto}%`;
+    const [libros] = await pool.query(
+        'SELECT * FROM vista_libros WHERE nombre LIKE ? OR autor LIKE ? ORDER BY nombre',
+        [patron, patron]
+    );
+    return libros;
 }
 
 export async function crearLibro(nombre, autorId) {
@@ -86,4 +90,9 @@ export async function guardarCategorias(libroId, ids) {
 
 export async function borrarLibro(id){
   await pool.query('DELETE FROM libros WHERE id = ? ', [id]);
+}
+//====== USUARIOS =======
+export async function getUsuario(nombre) {
+    const [filas] = await pool.query('SELECT * FROM usuarios WHERE nombre = ?', [nombre]);
+    return filas[0];
 }

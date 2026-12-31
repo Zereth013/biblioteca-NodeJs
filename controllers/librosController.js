@@ -1,7 +1,9 @@
 import { getLibros, getAutores, getCategorias, getAutor, crearLibro, guardarCategorias, getLibro, getCategoriasDeLibro, actualizarLibro, borrarLibro } from '../database.js';
+
 export async function listar(req, res) {
-    const libros = await getLibros();
-    res.render('libros/libros', { libros, error: null });
+    const q = String(req.query.q ?? '').trim();
+    const libros = await getLibros(q);
+    res.render('libros/libros', { libros, error: null, q });
 }
 
 export async function formularioNuevo(req, res) {

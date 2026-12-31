@@ -8,6 +8,10 @@
 <% if (error) { %>
     <p class="alert alert-danger"><%= error %></p>
 <% } %>
+<form class="d-flex gap-2 mb-3" action="/libros" method="get">
+    <input class="form-control" type="search" name="q" value="<%= q %>" placeholder="Buscar por título o autor" aria-label="Buscar libros">
+    <button class="btn btn-outline-primary">Buscar</button>
+</form>
 
 <table class="table table-striped align-middle">
     <thead>
@@ -26,15 +30,18 @@
                 <td><%= libro.autor %></td>
                 <td><%= libro.categorias ?? 'Sin categoría' %></td>
                 <td><%= libro.prestado ? 'Prestado hasta ' + libro.fechaEntrega : 'Disponible' %></td>
+                <% if (usuario) { %>
                 <td class="d-flex gap-2">
                     <a class="btn btn-sm btn-outline-secondary" href="/libros/<%= libro.id %>/editar">Editar</a>
                     <form action="/libros/<%= libro.id %>/borrar" method="post">
                         <button class="btn btn-sm btn-outline-danger">Borrar</button>
                     </form>
                 </td>
+                <% } %>
             </tr>
         <% }) %>
     </tbody>
 </table>
-
+<% if (libros.length === 0) { %><p class="alert alert-info">No se han encontrado libros</p>
+<% } %>
 <%- include('../partials/pie') %>

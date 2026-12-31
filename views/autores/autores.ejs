@@ -18,15 +18,16 @@
             <% autores.forEach(autor => { %>      
             <tr>
             <td><%= autor.nombre %></td>
-            
+        <% if (usuario) { %>
           <td class="d-flex gap-2">
                     <a class="btn btn-sm btn-outline-secondary" href="/autores/<%= autor.id %>/editar">Editar</a>
                     <form action="/autores/<%= autor.id %>/borrar" method="post">
                         <button class="btn btn-sm btn-outline-danger">Borrar</button>
                     </form>
                 </td>
+        <% } %>
         </tr>
-            <% }) %>
+        <% }) %>
     </tbody>
 </table>
 <%- include('../partials/pie') %>
