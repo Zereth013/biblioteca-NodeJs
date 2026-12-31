@@ -49,12 +49,9 @@ export async function getLibros() {
 }
 
 export async function crearLibro(nombre, autorId) {
-    const res =  await pool.query(`
-        
-            INSERT INTO libros (nombre, autor_id)
-            VALUES (?, ? ) 
-            `, [nombre, autorId])
-    return res;
+  const [resultado] = await pool.query('INSERT INTO libros (nombre, autor_id) VALUES (?, ?)', [nombre, autorId]);
+
+  return resultado.insertId;
 }
 
 export async function getLibro(id) {
@@ -67,6 +64,24 @@ export async function actualizarLibro(id, nombre, autorId, prestado, fechaEntreg
       'UPDATE libros SET nombre = ?, autor_id = ?, prestado = ?, fechaEntrega = ?  WHERE id = ?',
       [nombre, autorId, prestado, fechaEntrega, id]
     );
+}
+
+export async function getCategorias() {
+  const [filas] = await pool.query('SELECT * FROM categorias ORDER BY nombre');
+  return filas;
+}
+
+export async function getCategoriasDeLibro(libroId) {
+  const [filas] = await pool.query('SELECT categoria_id FROM libros_categorias WHERE libro_id = ?', [libroId]);
+  return filas.map(fila => fila.categoria_id);
+}
+
+export async function guardarCategorias(libroId, ids) {
+  await pool.query('DELETE FROM libros_categorias WHERE libro_id = ?',[libroId]);
+  for (const id of ids) {
+    await pool.query('INSERT INTO libros_categorias (libro_id, categoria_id) VALUES (?, ?)', [libroId, id]);
+    
+  }
 }
 
 export async function borrarLibro(id){

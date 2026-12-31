@@ -15,5 +15,15 @@
     <input type="checkbox" name="prestado" id="prestado" <%= libro.prestado ? 'checked' : '' %>>
     <label for="fechaEntrega">Fecha de entrega</label>
     <input type="date" name="fechaEntrega" id="fechaEntrega" value="<%= libro.fechaEntrega ?? '' %>">
+    <fieldset>
+        <legend>Categorias</legend>
+            <%= categorias.forEach(categoria => { %>
+                <label>
+                    <input type="checkbox" name="categorias" value="<%= categoria.id %>" <%= marcadas.includes(
+                        categoria.id) ? checked : '' %>>
+                    <%= categoria.nombre %>
+                </label>
+            <% }) %>
+    </fieldset>
     <button>Guardar</button>
 </form>

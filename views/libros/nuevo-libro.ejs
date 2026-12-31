@@ -10,5 +10,14 @@
         <% autores.forEach(autor => { %>
         <option value="<%= autor.id %>"><%= autor.nombre %></option>        <% }) %>
     </select>
+    <fieldset>
+    <legend>Categorías</legend>
+    <% categorias.forEach(categoria => { %>
+        <label>
+            <input type="checkbox" name="categorias" value="<%= categoria.id %>" <%= marcadas.includes(categoria.id) ? 'checked' : '' %>>
+            <%= categoria.nombre %>
+        </label>
+    <% }) %>
+    </fieldset>
     <button>Guardar</button>
 </form>
